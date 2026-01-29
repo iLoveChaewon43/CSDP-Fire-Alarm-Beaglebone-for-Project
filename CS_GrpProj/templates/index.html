@@ -1,0 +1,111 @@
+<html>
+<head>
+    <title>Fire & Occupancy Alert System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/3.1.2/socket.io.js"></script>
+
+    <script>
+        // remembers alarm status + latched emergency state
+        let alarmActive = false;
+        let emergencyLatched = false;
+
+        $(document).ready(function() {
+
+            var socket = io("http://192.168.72.6:5000");  // your server IP
+
+            socket.on("Web_SensorEvent", function(data) {
+
+                // LATCH EMERGENCY BUTTON
+                if (data.force == 1) {
+                    emergencyLatched = true;
+                }
+                // ALARM STATE (approximate):
+                // - if fire or force goes high, consider alarm active
+                // - also can be turned on by web Trigger button
+                if (data.fire == 1 || data.force == 1) {
+                    alarmActive = true;
+                }
+
+                // FIRE SENSOR DISPLAY
+                if (alarmActive) {
+                    $("#fireStatus").text("🔥 FIRE!");
+                } else {
+                    $("#fireStatus").text(data.fire ? "🔥 FIRE DETECTED" : "Safe");
+                }
+
+                // MOTION SENSOR DISPLAY
+                $("#motionStatus").text(data.motion ? "👤 Motion Detected" : "No Motion");
+
+                // EMERGENCY BUTTON DISPLAY
+                // stays PRESSED! once latched
+                // goes back to Idle only on STOP
+                if (emergencyLatched) {
+                    $("#forceStatus").text("🚨 PRESSED!");
+                } else {
+                    $("#forceStatus").text("Idle");
+                }
+
+                // ALERT BANNER DISPLAY
+                if (alarmActive) {
+                    $("#alertBox").show();
+                } else {
+                    $("#alertBox").hide();
+                }
+            });
+
+            // TRIGGER ALARM BUTTON (WEB)
+            $("#triggerAlarm").click(function() {
+                alarmActive = true;
+                socket.emit("AlertCommand", "ON");
+            });
+
+            // STOP ALARM BUTTON (WEB)
+            $("#stopAlarm").click(function() {
+                alarmActive = false;
+                emergencyLatched = false;  // reset emergency latch
+                socket.emit("AlertCommand", "OFF");
+
+                // reset UI immediately
+                $("#fireStatus").text("Safe");
+                $("#forceStatus").text("Idle");
+                $("#alertBox").hide();
+            });
+        });
+    </script>
+
+</head>
+
+<body>
+    <h1>🔥 SMART CLASSROOM FIRE ALARM SYSTEM</h1>
+
+    <div id="alertBox">🚨 FIRE ALARM ACTIVE!</div>
+
+    <div id="statusContainer">
+
+        <div class="status-card">
+            <h3>Fire Sensor</h3>
+            <p id="fireStatus">---</p>
+        </div>
+
+        <div class="status-card">
+            <h3>Motion Sensor</h3>
+            <p id="motionStatus">---</p>
+        </div>
+
+        <div class="status-card">
+            <h3>Emergency Button</h3>
+            <p id="forceStatus">---</p>
+        </div>
+
+    </div>
+
+    <button id="triggerAlarm">Trigger Alarm</button>
+    <button id="stopAlarm">Stop Alarm</button>
+
+    <br><br>
+    <h4>EGE205 - Connected System Design</h4>
+</body>
+</html>

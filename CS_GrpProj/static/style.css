@@ -1,0 +1,112 @@
+/* --------------------------------------
+   GLOBAL STYLING — Modern Dashboard
+--------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #eef2f3, #dfe9f3);
+    color: #333;
+    text-align: center;
+}
+
+/* --------------------------------------
+   HEADER TITLE
+--------------------------------------- */
+h1 {
+    margin: 0;
+    padding: 30px 0;
+    background: #ffffffcc;
+    backdrop-filter: blur(6px);
+    font-size: 30px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    border-bottom: 1px solid #e3e3e3;
+}
+
+/* --------------------------------------
+   FIRE ALERT BANNER — Modern & Strong
+--------------------------------------- */
+#alertBox {
+    display: none;
+    width: 80%;
+    margin: 30px auto;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(to right, #ff3b3b, #d32f2f);
+    border-radius: 14px;
+    box-shadow: 0 8px 16px rgba(255,0,0,0.25);
+}
+
+/* --------------------------------------
+   SENSOR INFORMATION CARD — Clean Box
+--------------------------------------- */
+#statusBox {
+    width: 80%;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffffdd;
+    backdrop-filter: blur(4px);
+    border-radius: 16px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    border: 1px solid #e6e6e6;
+}
+
+#statusBox p {
+    font-size: 20px;
+    padding: 18px 0;
+    margin: 0;
+    border-bottom: 1px solid #eee;
+    font-weight: 500;
+}
+
+#statusBox p:last-child {
+    border-bottom: none;
+}
+
+/* --------------------------------------
+   BUTTONS — Modern Gradient Buttons
+--------------------------------------- */
+button {
+    font-size: 19px;
+    padding: 15px 35px;
+    margin: 15px 10px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+/* Trigger Alarm (Red Gradient) */
+#triggerAlarm {
+    background: linear-gradient(to right, #ff4d4d, #d63031);
+}
+
+#triggerAlarm:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 14px rgba(255,0,0,0.3);
+}
+
+/* Stop Alarm (Green Gradient) */
+#stopAlarm {
+    background: linear-gradient(to right, #2ecc71, #27ae60);
+}
+
+#stopAlarm:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 14px rgba(0,255,150,0.25);
+}
+
+/* --------------------------------------
+   FOOTER TEXT
+--------------------------------------- */
+h4 {
+    color: #666;
+    font-weight: 400;
+    margin-top: 40px;
+}
